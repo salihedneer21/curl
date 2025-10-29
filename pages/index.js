@@ -16,8 +16,7 @@ export default function Home() {
       <h1>OpenAI Relay</h1>
       <p>
         Deploy this project to Vercel, set the <code>OPENAI_API_KEY</code>{" "}
-        environment variable, and send POST requests to{" "}
-        <code>/api/chat</code>.
+        environment variable, and call <code>/api/chat?message=...</code>.
       </p>
       <pre
         style={{
@@ -29,9 +28,7 @@ export default function Home() {
           overflowX: "auto",
         }}
       >
-        {`curl https://YOUR-DEPLOYMENT.vercel.app/api/chat \\
-  -H "Content-Type: application/json" \\
-  -d '{"message": "How do I design a compiler front-end?"}'`}
+        {`curl "https://YOUR-DEPLOYMENT.vercel.app/api/chat?message=How%20do%20I%20design%20a%20compiler%20front-end%3F"`}
       </pre>
     </main>
   );

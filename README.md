@@ -29,9 +29,7 @@ you are a compilor design lab assistant and high level coding agent btech india
 4. Send a request:
 
    ```bash
-   curl http://localhost:3000/api/chat \
-     -H "Content-Type: application/json" \
-     -d '{"message":"Explain lexical analysis in a compiler."}'
+   curl "http://localhost:3000/api/chat?message=Explain%20lexical%20analysis%20in%20a%20compiler."
    ```
 
 ## Deploying on Vercel
@@ -43,13 +41,11 @@ you are a compilor design lab assistant and high level coding agent btech india
 The deployed endpoint is publicly accessible and sends CORS headers permitting calls from any origin. You can hit it from curl, Postman, or any device:
 
 ```bash
-curl https://YOUR-DEPLOYMENT.vercel.app/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message":"How do I implement intermediate code generation?"}'
+curl "https://YOUR-DEPLOYMENT.vercel.app/api/chat?message=How%20do%20I%20implement%20intermediate%20code%20generation%3F"
 ```
 
 ## Notes
 
-- Non-POST requests are rejected with `405 Method Not Allowed`.
+- Requests must be sent as `GET /api/chat?message=...`; other methods return `405 Method Not Allowed`.
 - OPTIONS requests are answered for CORS preflights.
 - If `OPENAI_API_KEY` is missing the endpoint responds with HTTP 500 and a descriptive message.

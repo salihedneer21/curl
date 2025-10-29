@@ -9,7 +9,7 @@ const openai = new OpenAI({
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
   if (req.method === "OPTIONS") {
@@ -17,10 +17,11 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (req.method !== "POST") {
-    res
-      .status(405)
-      .json({ error: "Method not allowed. Use POST with JSON payload." });
+  if (req.method !== "GET") {
+    res.status(405).json({
+      error:
+        "Method not allowed. Provide the prompt via GET /api/chat?message=...",
+    });
     return;
   }
 
@@ -31,18 +32,23 @@ export default async function handler(req, res) {
     return;
   }
 
-  const { message } = req.body ?? {};
+  const rawMessage = req.query?.message;
+  const message =
+    Array.isArray(rawMessage) && rawMessage.length > 0
+      ? rawMessage[0]
+      : rawMessage;
 
   if (!message || typeof message !== "string") {
-    res
-      .status(400)
-      .json({ error: "Request body must include a string `message` field." });
+    res.status(400).json({
+      error:
+        "Query string must include a string `message`, e.g. /api/chat?message=Hello",
+    });
     return;
   }
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: message },

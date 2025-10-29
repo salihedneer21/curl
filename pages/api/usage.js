@@ -17,8 +17,6 @@ export default function handler(req, res) {
 
   res.status(200).json({
     curl:
-      "curl https://YOUR-DEPLOYMENT.vercel.app/api/chat " +
-      '-H "Content-Type: application/json" ' +
-      '-d \'{"message":"Explain lexical analysis in a compiler."}\'',
+      'curl "https://YOUR-DEPLOYMENT.vercel.app/api/chat?message=Explain%20lexical%20analysis%20in%20a%20compiler."',
   });
 }
